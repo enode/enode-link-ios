@@ -10,3 +10,21 @@ Changes to WebBLE:
 1. Reworked structure and minification of the JS files
 2. Skipped unused components
 3. Changed some of the global variables initialized by the JS code.
+
+--------------------------------------------------------------------------------
+
+Third-party JavaScript in this bundle (the .js files; each file keeps the
+copyright and licence notices of its source):
+
+1. WebBLE (https://github.com/daphtdazz/WebBLE)
+   Copyright 2016-2017 Paul Theriault and David Park; Copyright 2019-2020 David
+   Park. Apache License 2.0 (see LICENSE).
+   Files: WBBluetoothRemoteGATTCharacteristic.js, WBBluetoothRemoteGATTServer.js,
+   WBBluetoothRemoteGATTService.js, WBBluetoothUUID.js, WBDevice.js,
+   WBEventTarget.js, WBPolyfill.js, WBUtils.js.
+
+2. Web Bluetooth chrome app polyfill
+   (https://github.com/WebBluetoothCG/chrome-app-polyfill), from which parts of
+   WBBluetoothRemoteGATTCharacteristic.js, WBBluetoothRemoteGATTService.js,
+   WBBluetoothUUID.js and WBPolyfill.js are adapted. Apache License 2.0.
+

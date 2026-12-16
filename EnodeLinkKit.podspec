@@ -1,6 +1,6 @@
 Pod::Spec.new do |spec|
   spec.name           = "EnodeLinkKit"
-  spec.version        = "1.0.14"
+  spec.version        = "1.1.0"
   spec.summary        = "Enode iOS SDK for energy device linking"
 
   spec.description    = <<-DESC
@@ -17,7 +17,7 @@ Pod::Spec.new do |spec|
   spec.license        = { :type => "Apache-2.0" }
   spec.author         = { "Enode" => "support@enode.com" }
 
-  spec.platform       = :ios, "13.1"
+  spec.platform       = :ios, "16.0"
   spec.swift_version  = "5.0"
 
   spec.source         = {

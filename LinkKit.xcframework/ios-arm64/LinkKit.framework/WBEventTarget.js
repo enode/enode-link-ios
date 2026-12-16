@@ -1,11 +1,1 @@
-/*jslint
-    browser
-*/
-/*global
-    atob, Event, uk, window
-*/
-//
-// We need an EventTarget implementation. This one nicked wholesale from
-// https://developer.mozilla.org/en-US/docs/Web/API/EventTarget
-//
-!function(){"use strict";var t=enode.wbutils;window.nslog("Build EventTarget"),t.EventTarget=function(){this.listeners={}},t.EventTarget.prototype={addEventListener:function(t,e){void 0===this.listeners[t]&&(this.listeners[t]=[]),this.listeners[t].push(e)},removeEventListener:function(e,n){var i=this.listeners[e];if(void 0!==i){var s=i.length;let t;for(t=0;t<s;t+=1)if(i[t]===n)return i.splice(t,1),this.removeEventListener(e,n)}},dispatchEvent:function(t){var e=this.listeners[t.type];void 0!==e&&(t.currentTarget=this,e.forEach(function(e){try{e.handleEvent?e.handleEvent(t):e.call(this,t)}catch(t){console.error(`Exception dispatching to callback ${e}: `+t)}}))}}}();
+(()=>{var e=enode.wbutils;window.nslog("Build EventTarget"),e.EventTarget=function(){this.listeners={}},e.EventTarget.prototype={addEventListener:function(i,t,r){if(t){r="object"==typeof r&&null!==r?r:{};if(!r.signal||!r.signal.aborted){void 0===this.listeners[i]&&(this.listeners[i]=[]);var e=this.listeners[i];if(!e.some(e=>e.callback===t)){let n={callback:t,once:!!r.once};if(e.push(n),r.signal){let e=r.signal,t=()=>this._removeEntry(i,n);e.addEventListener("abort",t,{once:!0}),n.detach=()=>e.removeEventListener("abort",t)}}}}},removeEventListener:function(e,t){var n=this.listeners[e];void 0!==n&&(n=n.find(e=>e.callback===t))&&this._removeEntry(e,n)},_removeEntry:function(e,t){var e=this.listeners[e],n=void 0===e?-1:e.indexOf(t);-1!==n&&(t.removed=!0,e.splice(n,1),t.detach)&&t.detach()},dispatchEvent:function(e){var t=this.listeners[e.type];void 0!==t&&(Object.defineProperty(e,"currentTarget",{value:this,configurable:!0}),t.slice().forEach(t=>{if(!t.removed){t.once&&this._removeEntry(e.type,t);t=t.callback;try{t.handleEvent?t.handleEvent(e):t.call(this,e)}catch(e){console.error(`Exception dispatching to callback ${t}: `+e)}}}))}}})();

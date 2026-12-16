@@ -1,6 +1,6 @@
 // swift-interface-format-version: 1.0
 // swift-compiler-version: Apple Swift version 6.2.4 effective-5.10 (swiftlang-6.2.4.1.4 clang-1700.6.4.2)
-// swift-module-flags: -target x86_64-apple-ios13.1-simulator -enable-objc-interop -enable-library-evolution -swift-version 5 -enforce-exclusivity=checked -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name LinkKit
+// swift-module-flags: -target x86_64-apple-ios16.0-simulator -enable-objc-interop -enable-library-evolution -swift-version 5 -enforce-exclusivity=checked -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name LinkKit
 // swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.2.4
 import CoreBluetooth
 import Foundation
@@ -13,12 +13,12 @@ import WebKit
 import _Concurrency
 import _StringProcessing
 import _SwiftConcurrencyShims
-public enum LinkResult {
+public enum LinkResult : Swift.Sendable {
   case success
   case failure(LinkKit.LinkError)
 }
 public typealias HumanReadableMessage = Swift.String
-public enum LinkError : Swift.Error {
+public enum LinkError : Swift.Error, Swift.Sendable {
   case unknown
   case missingLinkToken
   case malformedLinkToken(LinkKit.MalformedLinkTokenError)
@@ -27,7 +27,7 @@ public enum LinkError : Swift.Error {
   case backendError(LinkKit.HumanReadableMessage)
   case earlyExitRequestedFromFrontend(LinkKit.HumanReadableMessage?)
 }
-public enum MalformedLinkTokenError : Swift.Error {
+public enum MalformedLinkTokenError : Swift.Error, Swift.Sendable {
   case couldNotCreateDataFromTheToken
   case couldNotParseJsonFromTheToken
   case jsonDeserializationError(LinkKit.HumanReadableMessage)
@@ -36,7 +36,7 @@ public enum MalformedLinkTokenError : Swift.Error {
   case couldNotFindHostFromLinkURL
   case hostOfLinkURLIsNotEnodecomOrEnodeio
 }
-public enum LinkResultCode : Swift.String {
+public enum LinkResultCode : Swift.String, Swift.Sendable {
   case success
   case unknown
   case missingLinkToken
@@ -62,7 +62,7 @@ public func show(fromViewController: UIKit.UIViewController, linkToken: Swift.St
 @discardableResult
 public func show(fromViewController: UIKit.UIViewController, linkToken: Swift.String, completion: ((LinkKit.LinkResultCode, LinkKit.HumanReadableMessage?) -> Swift.Void)? = nil, presentationStyle: LinkKit.PresentationStyle) -> LinkKit.DismissLinkUIFunction
 #endif
-public enum PresentationStyle {
+public enum PresentationStyle : Swift.Sendable {
   case pageSheet
   case fullScreen
   public static func == (a: LinkKit.PresentationStyle, b: LinkKit.PresentationStyle) -> Swift.Bool
@@ -103,8 +103,9 @@ extension SwiftUICore.View {
   @_Concurrency.MainActor @preconcurrency public init(linkToken: Swift.String, presentationStyle: LinkKit.PresentationStyle, completionHandler: @escaping (LinkKit.LinkResult) -> Swift.Void)
   @_Concurrency.MainActor @preconcurrency public func makeUIViewController(context: LinkKit.LinkKitSheet.Context) -> UIKit.UIViewController
   @_Concurrency.MainActor @preconcurrency public func updateUIViewController(_ uiViewController: UIKit.UIViewController, context: LinkKit.LinkKitSheet.Context)
+  @_Concurrency.MainActor @preconcurrency public static func dismantleUIViewController(_ uiViewController: UIKit.UIViewController, coordinator: ())
   public typealias Body = Swift.Never
-  public typealias Coordinator = Swift.Void
+  public typealias Coordinator = ()
   public typealias UIViewControllerType = UIKit.UIViewController
 }
 extension LinkKit.LinkResultCode : Swift.Equatable {}
