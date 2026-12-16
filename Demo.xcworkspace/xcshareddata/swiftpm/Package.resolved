@@ -5,8 +5,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/enode/enode-link-ios",
       "state" : {
-        "revision" : "f1b3ffee8b80b215affaaf54c982821a4486aa1c",
-        "version" : "1.0.14"
+        "revision" : "3e354df5e7a117c8c4c4e5ce2033218cb393e1e0",
+        "version" : "1.1.0"
       }
     }
   ],
